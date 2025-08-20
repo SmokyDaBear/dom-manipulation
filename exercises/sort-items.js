@@ -1,8 +1,8 @@
 /**
  * SORTING NODES WITHIN A CONTAINER
  * Please, make sure to read the following files in the exercises-info folder before you start
- * * "02 SortingNode.md" 
-*/
+ * * "02 SortingNode.md"
+ */
 
 /**
  * @task
@@ -12,8 +12,8 @@
  */
 
 // Your code goes here...
-
-
+const itemClass = ".item";
+const allItems = document.querySelectorAll(itemClass);
 
 /**
  * @task
@@ -23,8 +23,8 @@
  */
 
 // Your code goes here...
-
-
+const sortClass = ".sortBtn";
+const sortBtns = document.querySelectorAll(sortClass);
 
 /**
  * @task
@@ -39,7 +39,18 @@
 
 // Your code goes here...
 
-
+const sortData = (order) => {
+  let ids = [...allItems];
+  const main = document.getElementById("main");
+  if (order === "asc") {
+    ids.sort((a, b) => a.id - b.id);
+  } else if (order === "desc") {
+    ids.sort((a, b) => b.id - a.id);
+  }
+  for (const id of ids) {
+    main.append(id);
+  }
+};
 
 /**
  * @task
@@ -50,5 +61,9 @@
  */
 
 // Your code goes here...
-
-
+for (let btn of sortBtns) {
+  btn.addEventListener("click", function () {
+    const order = btn.innerHTML === "A-Z" ? "asc" : "desc";
+    sortData(order);
+  });
+}

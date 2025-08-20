@@ -38,3 +38,52 @@
  */
 
 // Your code goes here...
+
+//create reference to container:
+const containerClass = ".cardsContainer";
+const toggleClass = "red";
+const container = document.querySelector(containerClass);
+
+//get favorites from local storage:
+
+function loadFaves(favesStorage) {
+  if (favesStorage) {
+    const validIds = Array.from(container.children).map((child) => child.id);
+    for (let i of favesStorage) {
+      if (!validIds.includes(i)) {
+        console.error(
+          `No item found with id "${i}" from localStorage "favorites". `
+        );
+        continue;
+      }
+      favorites.add(i);
+      document.getElementById(i).classList.add(toggleClass);
+    }
+  }
+}
+let favorites = new Set();
+//Attempt to parse raw content, failing continues without crashing the code.
+try {
+  const favesStorageRaw = localStorage.getItem("favorites");
+  //create the live favorites Set from stored data and add "red" class
+  loadFaves(JSON.parse(favesStorageRaw));
+} catch {
+  console.error(
+    'Local Storage: "favorites" invalid JSON format. Ignoring stored value'
+  );
+}
+
+//Delegated Click Event ONLY on child elements of the container
+const colorize = (e) => {
+  const target = e.target;
+  if (target.classList.contains(toggleClass)) {
+    target.classList.remove(toggleClass);
+    favorites.delete(target.id);
+  } else if (target !== container) {
+    target.classList.add(toggleClass);
+    favorites.add(target.id);
+  }
+  localStorage.setItem("favorites", JSON.stringify(Array.from(favorites)));
+};
+//Add event listener for colorize function
+container.addEventListener("click", colorize);

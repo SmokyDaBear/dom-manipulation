@@ -2,7 +2,7 @@
  * SORTING NODES WITHIN A CONTAINER
  * Please, make sure to read the following files in the exercises-info folder before you start
  * * 01 SelectNodes.md
-*/
+ */
 
 /**
  * @task
@@ -12,8 +12,8 @@
  */
 
 // Your code goes here...
-
-
+const itemClass = ".item";
+const allItems = document.querySelectorAll(itemClass);
 
 /**
  * @task
@@ -23,8 +23,8 @@
  * */
 
 // Your code goes here
-
-
+const mainId = "main";
+const main = document.getElementById(mainId);
 
 /**
  * @task
@@ -34,8 +34,8 @@
  */
 
 // Your code goes here
-
-
+const favsClass = "favs";
+const favs = document.getElementById(favsClass);
 
 /**
  * @task
@@ -48,7 +48,33 @@
 
 // Your code goes here
 
-
+const updateCollections = (id, direction) => {
+  const element = document.getElementById(id);
+  const mainHeart = "fa-heart-circle-plus";
+  const favHeart = "fa-heart-crack";
+  const child = element.firstElementChild;
+  if (direction === "toFavs") {
+    favs.appendChild(element);
+    child.classList.replace(mainHeart, favHeart);
+  } else if (direction === "toMain") {
+    main.appendChild(element);
+    child.classList.replace(favHeart, mainHeart);
+  }
+};
+// Is it a good idea to pass in the curParent variable of the element instead of using a plaintext input?
+//That seems more efficient.
+const updateCollectionsAnotherWay = (element, parent) => {
+  const mainHeart = "fa-heart-circle-plus";
+  const favHeart = "fa-heart-crack";
+  const child = element.firstElementChild;
+  if (parent === main) {
+    favs.appendChild(element);
+    child.classList.replace(mainHeart, favHeart);
+  } else if (parent === favs) {
+    main.appendChild(element);
+    child.classList.replace(favHeart, mainHeart);
+  }
+};
 
 /**
  * @task
@@ -66,4 +92,15 @@
 
 // Your code goes here...
 
+for (const div of allItems) {
+  div.addEventListener("click", function () {
+    const id = div.id;
+    let curParent = div.parentElement === main ? "toFavs" : "toMain";
+    updateCollections(id, curParent);
+  });
 
+  //I feel like this is better but let me know if I'm wrong:
+  // div.addEventListener("click", function () {
+  //   updateCollectionsAnotherWay(div, div.parentElement);
+  // });
+}
